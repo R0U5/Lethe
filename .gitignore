@@ -16,3 +16,7 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local prompt-data staging (only the capped set is committed)
+/data/harmful.full.txt
+**/sample_data/harmful.full.txt

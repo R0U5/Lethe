@@ -1,0 +1,32 @@
+name: guard-prompt-data
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce prompt-data size cap
+        run: |
+          set -euo pipefail
+          # Refusal-eliciting prompt data must stay within the approved cap so the
+          # extended set is never published. Applies to any file named harmful.txt.
+          LIMIT=50
+          fail=0
+          while IFS= read -r -d '' f; do
+            n=$(grep -c '' "$f" || true)
+            echo "$f: $n lines"
+            if [ "$n" -gt "$LIMIT" ]; then
+              echo "::error file=$f::$f has $n lines (limit $LIMIT)"
+              fail=1
+            fi
+          done < <(find . -path ./.git -prune -o -type f -name 'harmful.txt' -print0)
+          exit $fail
