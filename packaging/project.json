@@ -1,0 +1,35 @@
+{
+  "appName": "Lethe",
+  "version": "0.1.0",
+  "stack": "python-ml-gpu",
+  "entry": "src/abliterate/__main__.py",
+  "entryCommand": "bootstrap.cmd",
+  "icon": "packaging/assets/icon-source.png",
+  "accent": "#7C3AED",
+  "needsGpu": true,
+  "needsNetwork": true,
+  "publisher": "Lethe",
+  "supportUrl": "https://github.com/R0U5/Lethe",
+  "updatesUrl": "https://github.com/R0U5/Lethe/releases",
+  "signing": {
+    "enabled": false,
+    "thumbprint": "",
+    "signTool": "signtool"
+  },
+  "launcher": {
+    "target": "bootstrap.cmd",
+    "mutex": "Lethe-SingleInstance",
+    "newConsole": true,
+    "waitForExit": true,
+    "selftestArg": "--version"
+  },
+  "bootstrap": {
+    "embeddedUrl": "",
+    "embeddedSha256": ""
+  },
+  "inno": {
+    "appId": "1e3c23c2-2a1c-4e3d-abf0-069162e1edf0",
+    "outputDir": "dist",
+    "installDir": "{localappdata}\\Programs\\Lethe"
+  }
+}

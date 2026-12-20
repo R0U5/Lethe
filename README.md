@@ -113,24 +113,24 @@ pip install -e ".[quantize]"    # 4/8-bit loading of large models — CUDA only
 pip install -e ".[all]"         # optimizer + dataset loaders + bitsandbytes
 ```
 
-### Windows double-click installer
+### Windows installer
 
-For a traditional "download and double-click" Windows installer, build `lethe-installer.iss` with [Inno Setup](https://jrsoftware.org/isinfo.php):
+For a traditional "download and double-click" Windows installer, run `./packaging/build.ps1` with Inno Setup 6 installed:
 
-```bash
-iscc lethe-installer.iss
+```powershell
+./packaging/build.ps1
 ```
 
-This produces `installer/Lethe-Setup-0.1.0.exe`, a wizard that:
-* lets you **choose the install folder**,
-* **auto-detects Python** (requires >= 3.10) and an **NVIDIA GPU** (pre-selects CUDA torch, falls back to CPU-only torch),
-* installs torch + Lethe into an isolated `.venv` next to the install folder,
-* creates **Start Menu + desktop shortcuts** to launch the web UI,
+This produces `dist/Lethe-Setup-0.1.0.exe`, a per-user wizard that:
+* installs under `%LOCALAPPDATA%\Programs\Lethe` with no UAC prompt,
+* **auto-detects Python 3.10+** and an **NVIDIA GPU** (pre-selects CUDA torch, falls back to CPU-only torch),
+* stages the app and uses `./packaging/bootstrap.cmd` to create an isolated `.venv` on first launch,
+* creates **Start Menu + optional desktop shortcuts** to launch the web UI,
 * registers itself in **Add/Remove Programs** and uninstalls cleanly.
 
-A no-compiler alternative that runs immediately on any Windows machine is
-`scripts\setup-installer.ps1` (right-click → "Run with PowerShell"); it offers
-the same smart detection, folder picker, shortcuts, and uninstall entry.
+The installer does not freeze torch; `./packaging/bootstrap.cmd` and `./scripts/setup-env.ps1` create the environment on first run. See `./packaging/README.packaging.md` for GPU/network notes, checksums, and uninstall behavior.
+
+The canonical build and validation entry point is `./packaging/build.ps1`; see `./packaging/README.packaging.md`.
 
 ### Which transformers?
 
